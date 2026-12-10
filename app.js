@@ -12,9 +12,9 @@ const products = [
   { id: 3, name: "The Glow Ritual Set",  category: "Beauty",      price: 8900,  tag: "AURELIA PICK",
     image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85",
     desc: "A little ritual for your natural glow." },
-  { id: 4, name: "Silk Touch Blouse",    category: "Fashion",     price: 14500, tag: "",
-    image: "https://images.unsplash.com/photo-1564257577-1a2f7f9c6e4f?auto=format&fit=crop&w=800&q=85",
-    desc: "Soft movement, timeless elegance." },
+  { id: 4, name: "Sun Glasses",    category: "Fashion",     price: 5000, tag: "",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    desc: "Stylish Round Metal Sunglasses." },
   { id: 5, name: "Golden Hour Hoops",    category: "Accessories", price: 6500,  tag: "",
     image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",
     desc: "The finishing touch you'll reach for." },
@@ -26,7 +26,13 @@ const products = [
     desc: "An effortless piece for slow days." },
   { id: 8, name: "Rose Edit Fragrance",  category: "Beauty",      price: 11200, tag: "LIMITED",
     image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85",
-    desc: "A soft, warm signature scent." }
+    desc: "A soft, warm signature scent." },
+  { id: 9, name: "Laptop Bag",  category: "Backpack",      price: 2500, tag: "LIMITED",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    desc: "Durable everyday casual backpack bag." },
+  { id: 10, name: "Foundation",  category: "Makeup",      price: 5000, tag: "LIMITED",
+    image: "https://images.unsplash.com/photo-1627885793933-584e53987c14?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3",
+    desc: "Flawless White Black Liquid Foundation." },
 ];
 
 /* =========================================
