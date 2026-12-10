@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — AURELIA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (css folder ke andar) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Announcement bar ===== -->
+  <div class="announcement">
+    COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000 <span>✦</span> A LITTLE LUXURY, EVERY DAY
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      AURELIA<span>®</span>
+      <small>FASHION · BEAUTY · LIFESTYLE</small>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">Our Story</a>
+      <a class="active" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="bag-link" href="cart.html">Bag <span class="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Page hero ===== -->
+    <section class="page-hero">
+      <p class="eyebrow">WE'RE HERE FOR YOU</p>
+      <h1>Let's have a<br><em>conversation.</em></h1>
+      <p>Questions about an order, a product or simply want to say hello? We'd love to hear from you.</p>
+    </section>
+
+    <!-- ===== Contact info + form ===== -->
+    <section class="contact-layout">
+
+      <!-- Contact details (left side) -->
+      <div>
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Good service is<br><em>always in style.</em></h2>
+        <p>Email: hello@aurelia.example</p>
+        <p>Instagram: @aurelia.edit</p>
+        <p class="muted">Monday – Saturday · 10:00 AM – 6:00 PM (PKT)</p>
+      </div>
+
+      <!-- Contact form (right side, app.js handle karta hai) -->
+      <form class="contact-form" id="contactForm">
+        <label>
+          Your name
+          <input required name="name" placeholder="Full name">
+        </label>
+
+        <label>
+          Email address
+          <input required type="email" name="email" placeholder="you@example.com">
+        </label>
+
+        <label>
+          Subject
+          <select name="subject">
+            <option>General enquiry</option>
+            <option>Order support</option>
+            <option>Product question</option>
+            <option>Returns & exchanges</option>
+          </select>
+        </label>
+
+        <label>
+          Your message
+          <textarea required name="message" rows="5" placeholder="How can we help?"></textarea>
+        </label>
+
+        <button class="btn btn-dark">SEND MESSAGE ↗</button>
+        <p id="contactMsg" class="form-message"></p>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="logo" href="index.html">
+        AURELIA<span>®</span>
+        <small>FASHION · BEAUTY · LIFESTYLE</small>
+      </a>
+      <p>Luxury is not a look. It's a feeling.</p>
+    </div>
+
+    <div>
+      <b>EXPLORE</b>
+      <a href="shop.html">Shop all</a>
+      <a href="about.html">Our story</a>
+    </div>
+
+    <div>
+      <b>CLIENT CARE</b>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html">Shipping & returns</a>
+    </div>
+
+    <div class="copyright">© 2026 AURELIA. MADE FOR YOUR EVERYDAY.</div>
+  </footer>
+
+  <!-- JavaScript (js folder ke andar) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

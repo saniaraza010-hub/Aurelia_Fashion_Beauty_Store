@@ -1,0 +1,277 @@
+/* =========================================
+   1. PRODUCTS DATA
+   Naya product add karna ho to yahan ek aur object daal dein.
+   ========================================= */
+const products = [
+  { id: 1, name: "The Sculpted Blazer",  category: "Fashion",     price: 18500, tag: "BESTSELLER",
+    image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
+    desc: "A refined silhouette for every occasion." },
+  { id: 2, name: "Everyday Luxe Tote",   category: "Accessories", price: 12500, tag: "NEW",
+    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
+    desc: "Your everyday essential, beautifully made." },
+  { id: 3, name: "The Glow Ritual Set",  category: "Beauty",      price: 8900,  tag: "AURELIA PICK",
+    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85",
+    desc: "A little ritual for your natural glow." },
+  { id: 4, name: "Silk Touch Blouse",    category: "Fashion",     price: 14500, tag: "",
+    image: "https://images.unsplash.com/photo-1564257577-1a2f7f9c6e4f?auto=format&fit=crop&w=800&q=85",
+    desc: "Soft movement, timeless elegance." },
+  { id: 5, name: "Golden Hour Hoops",    category: "Accessories", price: 6500,  tag: "",
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",
+    desc: "The finishing touch you'll reach for." },
+  { id: 6, name: "Velvet Matte Lip",     category: "Beauty",      price: 4200,  tag: "NEW",
+    image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85",
+    desc: "A rich, comfortable statement colour." },
+  { id: 7, name: "The Weekend Dress",    category: "Fashion",     price: 16900, tag: "",
+    image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
+    desc: "An effortless piece for slow days." },
+  { id: 8, name: "Rose Edit Fragrance",  category: "Beauty",      price: 11200, tag: "LIMITED",
+    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85",
+    desc: "A soft, warm signature scent." }
+];
+
+/* =========================================
+   2. HELPERS (price format + cart storage)
+   ========================================= */
+
+// 18500 -> "PKR 18,500"
+const money = n => "PKR " + Number(n).toLocaleString("en-PK");
+
+// Cart browser ke localStorage se parhna
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem("aureliaCart") || "[]");
+  } catch (e) {
+    return [];   // agar data kharab ho to khali cart
+  }
+}
+
+// Cart save karna aur header ka count update karna
+function saveCart(cart) {
+  localStorage.setItem("aureliaCart", JSON.stringify(cart));
+  updateCount();
+}
+
+// Header mein "Bag 3" wala number
+function updateCount() {
+  const total = getCart().reduce((sum, item) => sum + item.qty, 0);
+  document.querySelectorAll(".cart-count").forEach(el => el.textContent = total);
+}
+
+/* =========================================
+   3. ADD TO BAG
+   ========================================= */
+function addToCart(id) {
+  const cart = getCart();
+  const item = cart.find(x => x.id === id);
+
+  if (item) item.qty++;           // pehle se hai to quantity +1
+  else cart.push({ id, qty: 1 }); // nahi hai to naya add
+
+  saveCart(cart);
+
+  // Button par thori der "ADDED ✓" dikhana
+  const btn = document.querySelector(`[data-add="${id}"]`);
+  if (btn) {
+    const oldText = btn.textContent;
+    btn.textContent = "ADDED ✓";
+    setTimeout(() => btn.textContent = oldText, 1000);
+  }
+}
+
+/* =========================================
+   4. PRODUCT CARDS BANANA
+   ========================================= */
+
+// Ek product ka HTML card
+function card(p) {
+  return `
+    <article class="product-card">
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+        <button class="quick-add" data-add="${p.id}">ADD TO BAG +</button>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.category} · ${p.desc}</p>
+        <div class="product-price">${money(p.price)}</div>
+      </div>
+    </article>`;
+}
+
+// Products ki list ko kisi element (id) mein dikhana
+function renderProducts(targetId, list) {
+  const el = document.getElementById(targetId);
+  if (!el) return;   // agar yeh element is page par nahi to kuch na karo
+
+  el.innerHTML = list.length
+    ? list.map(card).join("")
+    : '<p class="muted">No pieces found. Try another search.</p>';
+
+  el.querySelectorAll("[data-add]").forEach(btn =>
+    btn.addEventListener("click", () => addToCart(Number(btn.dataset.add)))
+  );
+}
+
+/* =========================================
+   5. SHOP PAGE: filter, sort, search
+   ========================================= */
+function initShop() {
+  const category = document.getElementById("categoryFilter");
+  const sort     = document.getElementById("sortFilter");
+  const search   = document.getElementById("productSearch");
+  if (!category) return;   // shop page nahi hai
+
+  // URL se values lena: shop.html?category=Beauty  ya  shop.html?q=lip
+  const params = new URLSearchParams(location.search);
+  if (params.get("category")) category.value = params.get("category");
+  if (params.get("q")) search.value = params.get("q");
+
+  function apply() {
+    const text = search.value.toLowerCase();
+
+    const list = products.filter(p =>
+      (category.value === "All" || p.category === category.value) &&
+      `${p.name} ${p.category} ${p.desc}`.toLowerCase().includes(text)
+    );
+
+    if (sort.value === "low")  list.sort((a, b) => a.price - b.price);
+    if (sort.value === "high") list.sort((a, b) => b.price - a.price);
+
+    document.getElementById("productCount").textContent = `${list.length} PIECES TO LOVE`;
+    renderProducts("shopProducts", list);
+  }
+
+  [category, sort, search].forEach(el => el.addEventListener("input", apply));
+
+  document.getElementById("clearFilters").addEventListener("click", () => {
+    category.value = "All";
+    sort.value = "featured";
+    search.value = "";
+    apply();
+  });
+
+  apply();
+}
+
+/* =========================================
+   6. CART PAGE
+   ========================================= */
+function renderCart() {
+  const el = document.getElementById("cartContents");
+  if (!el) return;   // cart page nahi hai
+
+  const cart = getCart();
+
+  // Khali bag
+  if (!cart.length) {
+    el.innerHTML = `
+      <div class="empty-cart">
+        <h2>Your bag is waiting.</h2>
+        <p>There is something lovely with your name on it.</p>
+        <a class="btn btn-dark" href="shop.html">DISCOVER THE EDIT ↗</a>
+      </div>`;
+    return;
+  }
+
+  let total = 0;
+
+  const rows = cart.map(row => {
+    const p = products.find(x => x.id === row.id);
+    if (!p) return "";
+    total += p.price * row.qty;
+
+    return `
+      <div class="cart-row">
+        <img src="${p.image}" alt="${p.name}">
+        <div>
+          <h3>${p.name}</h3>
+          <p>${money(p.price)} · ${p.category}</p>
+          <button class="remove-item" data-remove="${p.id}">Remove</button>
+        </div>
+        <div class="qty-controls">
+          <button data-minus="${p.id}" aria-label="Decrease quantity">−</button>
+          <span>${row.qty}</span>
+          <button data-plus="${p.id}" aria-label="Increase quantity">+</button>
+        </div>
+        <strong class="line-total">${money(p.price * row.qty)}</strong>
+      </div>`;
+  }).join("");
+
+  const summary = `
+    <div class="cart-summary">
+      <p>Subtotal</p>
+      <h3>${money(total)}</h3>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="btn btn-dark" id="checkoutBtn">PROCEED TO CHECKOUT ↗</button>
+      <p class="cart-note" id="checkoutMsg"></p>
+    </div>`;
+
+  el.innerHTML = rows + summary;
+
+  // Buttons ke clicks
+  el.querySelectorAll("[data-plus]").forEach(b => b.onclick = () => changeQty(+b.dataset.plus, 1));
+  el.querySelectorAll("[data-minus]").forEach(b => b.onclick = () => changeQty(+b.dataset.minus, -1));
+  el.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
+    saveCart(getCart().filter(x => x.id !== +b.dataset.remove));
+    renderCart();
+  });
+
+  document.getElementById("checkoutBtn").onclick = () => {
+    document.getElementById("checkoutMsg").textContent =
+      "Thank you for shopping with Aurelia! Checkout is a demo. Connect a payment gateway to accept real payments.";
+  };
+}
+
+// Quantity + ya − karna (0 ho jaye to item hat jata hai)
+function changeQty(id, change) {
+  const cart = getCart();
+  const item = cart.find(x => x.id === id);
+  if (item) item.qty += change;
+  saveCart(cart.filter(x => x.qty > 0));
+  renderCart();
+}
+
+/* =========================================
+   7. HEADER: mobile menu & search
+   ========================================= */
+document.querySelectorAll(".menu-toggle").forEach(btn =>
+  btn.addEventListener("click", () => document.querySelector(".nav")?.classList.toggle("open"))
+);
+
+document.querySelectorAll(".search-toggle").forEach(btn =>
+  btn.addEventListener("click", () => document.querySelector(".search-panel")?.classList.toggle("show"))
+);
+
+document.getElementById("searchGo")?.addEventListener("click", () => {
+  const q = document.getElementById("siteSearch").value;
+  location.href = "shop.html?q=" + encodeURIComponent(q);
+});
+
+document.getElementById("siteSearch")?.addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("searchGo").click();
+});
+
+/* =========================================
+   8. FORMS (sirf demo message, data kahin nahi jata)
+   ========================================= */
+document.getElementById("newsletterForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  document.getElementById("newsletterMsg").textContent = "You're on the list. Thanks for being here!";
+  e.target.reset();
+});
+
+document.getElementById("contactForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  document.getElementById("contactMsg").textContent =
+    "Thank you! Your message has been prepared. Connect a backend/email service to receive submissions.";
+  e.target.reset();
+});
+
+/* =========================================
+   9. PAGE LOAD PAR SAB CHALANA
+   ========================================= */
+renderProducts("featuredProducts", products.slice(0, 4));  // homepage ke 4 products
+initShop();
+renderCart();
+updateCount();

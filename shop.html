@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — AURELIA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (css folder ke andar) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Announcement bar ===== -->
+  <div class="announcement">
+    COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000 <span>✦</span> A LITTLE LUXURY, EVERY DAY
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      AURELIA<span>®</span>
+      <small>FASHION · BEAUTY · LIFESTYLE</small>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="shop.html">Shop</a>
+      <a href="about.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">⌕</button>
+      <a class="icon-btn" href="shop.html" aria-label="Wishlist">♡</a>
+      <a class="bag-link" href="cart.html">Bag <span class="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <!-- ===== Search panel (search button se khulta hai) ===== -->
+  <div class="search-panel">
+    <input id="siteSearch" placeholder="Search fashion, beauty, accessories…">
+    <button id="searchGo">SEARCH</button>
+  </div>
+
+  <main>
+
+    <!-- ===== Page hero ===== -->
+    <section class="page-hero">
+      <p class="eyebrow">THE AURELIA COLLECTION</p>
+      <h1>Considered pieces.<br><em>Endless possibilities.</em></h1>
+      <p>Explore our edit of wardrobe icons, beauty essentials and finishing touches.</p>
+    </section>
+
+    <!-- ===== Shop: filters + products ===== -->
+    <section class="shop-layout">
+
+      <!-- Filters (left side) -->
+      <aside class="filters">
+        <p class="eyebrow">REFINE YOUR EDIT</p>
+
+        <label>
+          Category
+          <select id="categoryFilter">
+            <option value="All">All categories</option>
+            <option>Fashion</option>
+            <option>Beauty</option>
+            <option>Accessories</option>
+          </select>
+        </label>
+
+        <label>
+          Sort by
+          <select id="sortFilter">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+
+        <label>
+          Search
+          <input id="productSearch" placeholder="Find something…">
+        </label>
+
+        <button class="text-link" id="clearFilters">CLEAR FILTERS ×</button>
+      </aside>
+
+      <!-- Products (right side, app.js se bharte hain) -->
+      <div class="shop-main">
+        <div class="shop-meta">
+          <span id="productCount">Our collection</span>
+          <span>MADE TO BE LOVED</span>
+        </div>
+        <div class="product-grid" id="shopProducts"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="logo" href="index.html">
+        AURELIA<span>®</span>
+        <small>FASHION · BEAUTY · LIFESTYLE</small>
+      </a>
+      <p>Luxury is not a look. It's a feeling.</p>
+    </div>
+
+    <div>
+      <b>EXPLORE</b>
+      <a href="shop.html">Shop all</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div>
+      <b>CLIENT CARE</b>
+      <a href="contact.html">Shipping & returns</a>
+      <a href="contact.html">FAQs</a>
+    </div>
+
+    <div>
+      <b>FOLLOW ALONG</b>
+      <a href="#">Instagram ↗</a>
+      <a href="#">Pinterest ↗</a>
+    </div>
+
+    <div class="copyright">© 2026 AURELIA. MADE FOR YOUR EVERYDAY.</div>
+  </footer>
+
+  <!-- JavaScript (js folder ke andar) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

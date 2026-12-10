@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurelia — curated luxury fashion, beauty and lifestyle.">
+  <title>AURELIA — Fashion & Beauty</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (css folder ke andar) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Announcement bar ===== -->
+  <div class="announcement">
+    COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000 <span>✦</span> A LITTLE LUXURY, EVERY DAY
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      AURELIA<span>®</span>
+      <small>FASHION · BEAUTY · LIFESTYLE</small>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+
+    <nav class="nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">⌕</button>
+      <a class="icon-btn" href="shop.html" aria-label="Wishlist">♡</a>
+      <a class="bag-link" href="cart.html">Bag <span class="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <!-- ===== Search panel (search button se khulta hai) ===== -->
+  <div class="search-panel">
+    <input id="siteSearch" placeholder="Search fashion, beauty, accessories…">
+    <button id="searchGo">SEARCH</button>
+  </div>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ART OF EVERYDAY ELEGANCE</p>
+        <h1>Style that feels<br><em>like you.</em></h1>
+        <p>Thoughtfully chosen fashion and beauty essentials for your most confident self.</p>
+        <a class="btn btn-dark" href="shop.html">DISCOVER THE EDIT <span>↗</span></a>
+        <div class="hero-note">01 / NEW SEASON COLLECTION</div>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85" alt="Editorial fashion model">
+      </div>
+
+      <div class="hero-stamp">CURATED<br>WITH LOVE <b>✳</b></div>
+    </section>
+
+    <!-- ===== Trust strip ===== -->
+    <section class="trust-strip">
+      <span>✧ CONSIDERED QUALITY</span>
+      <span>✧ BEAUTY THAT EMPOWERS</span>
+      <span>✧ EFFORTLESS PERSONAL STYLE</span>
+    </section>
+
+    <!-- ===== Categories ===== -->
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A WORLD OF AURELIA</p>
+          <h2>Find your <em>favourite.</em></h2>
+        </div>
+        <a class="text-link" href="shop.html">VIEW ALL CATEGORIES ↗</a>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="shop.html?category=Fashion">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Fashion collection">
+          <span>01 / FASHION</span>
+          <h3>The wardrobe edit</h3>
+        </a>
+
+        <a class="category-card" href="shop.html?category=Beauty">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85" alt="Beauty products">
+          <span>02 / BEAUTY</span>
+          <h3>Your glow, elevated</h3>
+        </a>
+
+        <a class="category-card" href="shop.html?category=Accessories">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery accessories">
+          <span>03 / ACCESSORIES</span>
+          <h3>Finishing touches</h3>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Feature banner ===== -->
+    <section class="feature-banner">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85" alt="Fashion editorial">
+      <div>
+        <p class="eyebrow">THE NEW SEASON</p>
+        <h2>Make room for<br><em>something beautiful.</em></h2>
+        <a class="btn btn-light" href="shop.html">SHOP THE COLLECTION ↗</a>
+      </div>
+    </section>
+
+    <!-- ===== Featured products (app.js se bharte hain) ===== -->
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">HAND-PICKED FOR YOU</p>
+          <h2>The <em>edit.</em></h2>
+        </div>
+        <a class="text-link" href="shop.html">SHOP ALL ↗</a>
+      </div>
+      <div class="product-grid" id="featuredProducts"></div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="newsletter">
+      <p class="eyebrow">A NOTE FROM AURELIA</p>
+      <h2>Good things, <em>in your inbox.</em></h2>
+      <p>New arrivals, thoughtful edits and little moments of inspiration.</p>
+      <form id="newsletterForm">
+        <input type="email" required placeholder="Your email address">
+        <button class="btn btn-dark">SUBSCRIBE ↗</button>
+      </form>
+      <small id="newsletterMsg"></small>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="logo" href="index.html">
+        AURELIA<span>®</span>
+        <small>FASHION · BEAUTY · LIFESTYLE</small>
+      </a>
+      <p>Luxury is not a look. It's a feeling.</p>
+    </div>
+
+    <div>
+      <b>EXPLORE</b>
+      <a href="shop.html">Shop all</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div>
+      <b>CLIENT CARE</b>
+      <a href="contact.html">Shipping & returns</a>
+      <a href="contact.html">FAQs</a>
+      <a href="contact.html">Get in touch</a>
+    </div>
+
+    <div>
+      <b>FOLLOW ALONG</b>
+      <a href="#">Instagram ↗</a>
+      <a href="#">Pinterest ↗</a>
+    </div>
+
+    <div class="copyright">© 2026 AURELIA. MADE FOR YOUR EVERYDAY.</div>
+  </footer>
+
+  <!-- JavaScript (js folder ke andar) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
