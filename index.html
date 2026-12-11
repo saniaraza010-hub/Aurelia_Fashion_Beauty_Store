@@ -144,20 +144,21 @@
     </section>
 
     <!-- ===== Newsletter ===== -->
-    <section class="newsletter">
-      <p class="eyebrow">A NOTE FROM AURELIA</p>
-      <h2>Good things, <em>in your inbox.</em></h2>
-      <p>New arrivals, thoughtful edits and little moments of inspiration.</p>
-      <form id="newsletterForm">
-        <input type="email" required placeholder="Your email address">
-       <!-- <button class="btn btn-dark">SUBSCRIBE ↗</button>-->
-       <form class="newsletter" action="https://formspree.io/f/YOUR_ID" method="POST">
-       <input type="email" name="email" placeholder="Your email address" required>
-       <button type="submit">SUBSCRIBE ↗</button>
-       </form>
+   <section class="nl-section">
+  <div class="nl-wrap">
+    <div class="nl-left">
+      <span class="nl-eyebrow">A NOTE FROM AURELIA</span>
+      <h2 class="nl-title">Good things, <em>in your inbox.</em></h2>
+    </div>
+    <div class="nl-right">
+      <p class="nl-text">New arrivals, thoughtful edits and little moments of inspiration.</p>
+      <form class="nl-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">SUBSCRIBE ↗</button>
       </form>
-      <small id="newsletterMsg"></small>
-    </section>
+    </div>
+  </div>
+</section>
 
   </main>
 
