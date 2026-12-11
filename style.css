@@ -745,3 +745,10 @@ h2 em {
 .nl-form input { flex: 1; min-width: 200px; padding: 16px; border: 1px solid #ccc; font-size: 15px; }
 .nl-form button { padding: 16px 28px; background: #111; color: #fff; border: 0; letter-spacing: 1px; cursor: pointer; }
 @media (max-width: 768px) { .nl-wrap { grid-template-columns: 1fr; gap: 24px; } }
+
+.categories, .category-section, .cat-section {
+  padding: 80px 5% 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.categories .section-head, .category-section .section-head { margin-bottom: 32px; }
