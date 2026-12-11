@@ -145,5 +145,28 @@
 
   <!-- JavaScript (js folder ke andar) -->
   <script src="app.js"></script>
+  <script>
+    
+  const wl = new Set(JSON.parse(localStorage.getItem('wishlist') || '[]'));
+
+  function refreshHearts(){
+    document.querySelectorAll('.wish').forEach(btn => {
+      const on = wl.has(btn.dataset.id);
+      btn.classList.toggle('active', on);
+      btn.textContent = on ? '♥' : '♡';
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.wish');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    wl.has(id) ? wl.delete(id) : wl.add(id);
+    localStorage.setItem('wishlist', JSON.stringify([...wl]));
+    refreshHearts();
+  });
+
+  refreshHearts();
+</script>
 </body>
 </html>
