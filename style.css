@@ -201,16 +201,24 @@ h2 em {
 .hero-stamp b { font-size: 20px; }
 
 /* "✧ CONSIDERED QUALITY ..." wali patli strip */
-.trust-strip {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px 46px;
-  padding: 22px 5%;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
+/* Trust bar (marquee ke turant baad wala section) */
+.mq-strip + * {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 32px 5% !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.mq-strip + * > * {
+  min-height: 0 !important;
+  height: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Categories section (trust bar ke baad wala section) */
+.mq-strip + * + * {
+  padding: 80px 5% 80px !important;
+  box-sizing: border-box !important;
 }
 
 /* Cash on Delivery / Returns wali badges */
