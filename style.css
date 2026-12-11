@@ -698,3 +698,7 @@ h2 em {
 .info-block details{ border-bottom:1px solid #eee; padding:16px 0; }
 .info-block summary{ cursor:pointer; font-weight:600; }
 .info-block details p{ margin-top:10px; color:#666; line-height:1.7; }
+
+.wish{ background:none; border:0; cursor:pointer; font-size:22px; color:#111; }
+.wish.active{ color:#c0392b; }
+
