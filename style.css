@@ -752,3 +752,8 @@ h2 em {
   margin: 0 auto;
 }
 .categories .section-head, .category-section .section-head { margin-bottom: 32px; }
+
+.mq-strip { overflow: hidden; white-space: nowrap; padding: 18px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; background: #fff; }
+.mq-track { display: inline-flex; gap: 48px; animation: mqScroll 30s linear infinite; }
+.mq-track span { font-size: 14px; letter-spacing: 2px; color: #2a251f; }
+@keyframes mqScroll { to { transform: translateX(-50%); } }
