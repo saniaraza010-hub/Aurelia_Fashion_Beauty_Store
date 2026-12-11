@@ -699,3 +699,10 @@ h2 em {
   padding:14px 22px; background:#111; color:#fff; border:0; cursor:pointer; letter-spacing:.1em;
 }
 @media(max-width:520px){ .newsletter{ flex-direction:column; } }
+
+.trust{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px; padding:40px 5%; text-align:center; border-top:1px solid #eee; border-bottom:1px solid #eee;
+}
+.trust strong{ display:block; font-size:15px; letter-spacing:.08em; text-transform:uppercase; }
+.trust span{ font-size:14px; color:#777; }
