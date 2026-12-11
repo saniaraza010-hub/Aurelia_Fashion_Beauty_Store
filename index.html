@@ -142,7 +142,11 @@
       <p>New arrivals, thoughtful edits and little moments of inspiration.</p>
       <form id="newsletterForm">
         <input type="email" required placeholder="Your email address">
-        <button class="btn btn-dark">SUBSCRIBE ↗</button>
+       <!-- <button class="btn btn-dark">SUBSCRIBE ↗</button>-->
+        <form class="newsletter" action="https://formspree.io/f/YOUR_ID" method="POST">
+       <input type="email" name="email" placeholder="Your email address" required>
+       <button type="submit">SUBSCRIBE ↗</button>
+        </form>
       </form>
       <small id="newsletterMsg"></small>
     </section>
