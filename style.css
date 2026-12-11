@@ -746,6 +746,8 @@ h2 em {
 .nl-form button { padding: 16px 28px; background: #111; color: #fff; border: 0; letter-spacing: 1px; cursor: pointer; }
 @media (max-width: 768px) { .nl-wrap { grid-template-columns: 1fr; gap: 24px; } }
 
+.categories, .category-section, .cat-section { margin-bottom: 0; padding-bottom: 80px; }
+
 .categories, .category-section, .cat-section {
   padding: 80px 5% 60px;
   max-width: 1400px;
@@ -753,6 +755,10 @@ h2 em {
 }
 .categories .section-head, .category-section .section-head { margin-bottom: 32px; }
 
+.reveal, .fade-up, .fade-in, [data-reveal], .animate-on-scroll {
+  opacity: 1 !important;
+  transform: none !important;
+}
 .mq-strip { overflow: hidden; white-space: nowrap; padding: 18px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; background: #fff; }
 .mq-track { display: inline-flex; gap: 48px; animation: mqScroll 30s linear infinite; }
 .mq-track span { font-size: 14px; letter-spacing: 2px; color: #2a251f; }
