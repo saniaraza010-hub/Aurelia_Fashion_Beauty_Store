@@ -1,3 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: hidden; /* side scroll band */
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* =========================================
    1. COLORS (variables) & BASIC RESET
    ========================================= */
@@ -771,3 +785,26 @@ h2 em {
 .mq-track { display: inline-flex; gap: 48px; animation: mqScroll 30s linear infinite; }
 .mq-track span { font-size: 14px; letter-spacing: 2px; color: #2a251f; }
 @keyframes mqScroll { to { transform: translateX(-50%); } }
+
+/* Tablet */
+@media (max-width: 992px) {
+  .hero { grid-template-columns: 1fr; }          /* text upar, image neeche */
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .container, section { padding-left: 16px; padding-right: 16px; }
+  .hero h1 { font-size: 2.2rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .categories { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+
+  /* navbar: links chhupa do, ☰ dikhao */
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; }
+  .menu-toggle { display: block; }
+}
