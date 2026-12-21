@@ -204,10 +204,16 @@ function renderCart() {
       </div>`;
   }).join("");
 
+   const left = 15000 - total;
+const shipMsg = left > 0
+  ? `Add ${money(left)} more for free shipping`
+  : "You've unlocked free shipping ✦";
+   
   const summary = `
     <div class="cart-summary">
       <p>Subtotal</p>
       <h3>${money(total)}</h3>
+      <p class="cart-note">${shipMsg}</p>
       <p class="cart-note">Shipping and taxes calculated at checkout.</p>
       <button class="btn btn-dark" id="checkoutBtn">PROCEED TO CHECKOUT ↗</button>
       <p class="cart-note" id="checkoutMsg"></p>
@@ -220,14 +226,16 @@ function renderCart() {
   el.querySelectorAll("[data-minus]").forEach(b => b.onclick = () => changeQty(+b.dataset.minus, -1));
   el.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
     saveCart(getCart().filter(x => x.id !== +b.dataset.remove));
-    renderCart();
-  });
+     
+    document.getElementById("checkoutBtn").onclick = () => {
+  const lines = cart.map(r => {
+    const p = products.find(x => x.id === r.id);
+    return p ? `• ${p.name} x${r.qty} = ${money(p.price * r.qty)}` : "";
+  }).join("\n");
 
-  document.getElementById("checkoutBtn").onclick = () => {
-    document.getElementById("checkoutMsg").textContent =
-      "Thank you for shopping with Aurelia! Checkout is a demo. Connect a payment gateway to accept real payments.";
-  };
-}
+  const msg = `Hi Aurelia, I want to order:\n${lines}\n\nTotal: ${money(total)}\n\nName:\nAddress:\nCity:`;
+  window.open("https://wa.me/923341851097?text=" + encodeURIComponent(msg), "_blank");
+};
 
 // Quantity + ya − karna (0 ho jaye to item hat jata hai)
 function changeQty(id, change) {
