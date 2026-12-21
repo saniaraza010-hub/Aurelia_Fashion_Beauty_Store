@@ -59,9 +59,10 @@ button, input, select, textarea { font: inherit; }
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-  position: relative;
+  position: sticky;
   z-index: 5;
   background: #fff;
+  top: 0;
 }
 
 .logo {
@@ -665,7 +666,6 @@ h2 em {
   }
   .nav.open { display: flex; }   /* ☰ dabane par menu khulta hai */
   .header-actions { margin-left: auto; margin-right: 18px; gap: 10px; }
-  .header-actions .search-toggle,
   .header-actions > a.icon-btn { display: none; }
 
   /* Hero */
