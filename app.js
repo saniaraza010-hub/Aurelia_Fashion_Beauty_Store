@@ -275,12 +275,12 @@ document.getElementById("newsletterForm")?.addEventListener("submit", e => {
   e.target.reset();
 });
 
-document.getElementById("contactForm")?.addEventListener("submit", e => {
+/*====== document.getElementById("contactForm")?.addEventListener("submit", e => {
   e.preventDefault();
   document.getElementById("contactMsg").textContent =
     "Thank you! Your message has been prepared. Connect a backend/email service to receive submissions.";
   e.target.reset();
-});
+});========*/
 
 /* =========================================
    9. PAGE LOAD PAR SAB CHALANA
