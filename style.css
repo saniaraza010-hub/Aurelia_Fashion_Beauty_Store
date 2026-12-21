@@ -792,17 +792,11 @@ h2 em {
   .features { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .container, section { padding-left: 16px; padding-right: 16px; }
-  .hero h1 { font-size: 2.2rem; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .categories { grid-template-columns: 1fr; }
-  .features { grid-template-columns: 1fr 1fr; }
-  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+@media (max-width: 992px) {
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
-  /* navbar: links chhupa do, ☰ dikhao */
-  .nav-links { display: none; }
-  .nav-links.open { display: flex; flex-direction: column; }
-  .menu-toggle { display: block; }
+@media (max-width: 600px) {
+  .category-grid { grid-template-columns: 1fr; padding: 0 16px; }
+  .category-card { aspect-ratio: 4 / 5; min-height: 280px; }
 }
