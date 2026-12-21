@@ -481,12 +481,12 @@ h2 em {
 .footer b { font-size: 8px; letter-spacing: 1.5px; margin-bottom: 8px; }
 .footer a:not(.logo) { font-size: 10px; color: #c5bdb2; }
 
-.copyright {
+.footer .copyright {
   grid-column: 1 / -1;
   border-top: 1px solid #514b43;
   padding-top: 22px;
   margin-top: 20px;
-  font-size: 8px;
+  font: normal 10px 'DM Sans', sans-serif;
   letter-spacing: 1.5px;
   color: #aaa196;
 }
@@ -803,4 +803,11 @@ h2 em {
 @media (max-width: 600px) {
   .category-grid { grid-template-columns: 1fr; padding: 0 16px; }
   .category-card { aspect-ratio: 4 / 5; min-height: 280px; }
+}
+
+@media (hover: none) {
+  .quick-add { opacity: 1; }
+}
+@media (max-width: 992px) {
+  .hero-stamp { right: 8%; bottom: 28px; }
 }
