@@ -299,42 +299,46 @@ h2 em {
   font: 44px 'Playfair Display', serif;
   margin: 10px 0;
 }
-/* teeno cards ka container */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  padding: 0 24px;
-  margin-bottom: 60px;   /* neeche wale banner se faasla */
 }
 
-/* har card */
 .category-card {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 4;   /* yeh height wapas la dega */
-  min-height: 320px;     /* safety, agar aspect-ratio na chale */
+  aspect-ratio: 3 / 4;
   overflow: hidden;
+  background: var(--cream);
 }
-
-/* card ke andar image */
 .category-card img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;     /* image khichti nahi, sahi crop hoti hai */
+  object-fit: cover;
+  transition: transform .5s;
 }
+.category-card:hover img { transform: scale(1.04); }
 
-/* text image ke upar neeche */
-.category-card .card-text {   /* apne text wrapper ka class likhein */
+/* text ke peeche halka dark gradient */
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.6), transparent 55%);
+}
+.category-card .card-text {
   position: absolute;
   left: 24px;
-  bottom: 24px;
   right: 24px;
-  color: #fff;
+  bottom: 24px;
   z-index: 2;
+  color: #fff;
 }
+.category-card .card-text span { font-size: 9px; letter-spacing: 2px; }
+.category-card .card-text h3 { font: 400 28px 'Playfair Display', serif; margin: 8px 0 0; }
 
 .feature-banner {
   height: 500px;
