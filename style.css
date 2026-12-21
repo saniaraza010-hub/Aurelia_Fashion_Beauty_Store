@@ -646,23 +646,16 @@ h2 em {
    14. MOBILE (650px se chhoti screen)
    ========================================= */
 @media (max-width: 650px) {
-  .announcement { font-size: 7px; }
+  .announcement { font-size: 9px; }
 
   /* Header + mobile menu */
-  .site-header { height: 76px; padding: 0 5%; }
-  .logo { font-size: 20px; }
-  .menu-toggle { display: block; order: 3; }
-  .nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    background: white;
-    padding: 22px 7%;
-    flex-direction: column;
-    gap: 20px;
-    border-bottom: 1px solid var(--line);
+.eyebrow { font-size: 10px; }
+.btn { font-size: 11px; }
+.product-info p { font-size: 12px; }
+.product-tag { font-size: 9px; }
+.footer a:not(.logo) { font-size: 12px; }
+.footer b { font-size: 10px; }
+.nav a { font-size: 13px; }
   }
   .nav.open { display: flex; }   /* ☰ dabane par menu khulta hai */
   .header-actions { margin-left: auto; margin-right: 18px; gap: 10px; }
