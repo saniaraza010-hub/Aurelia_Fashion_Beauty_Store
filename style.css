@@ -1011,3 +1011,8 @@ h2 em {
 .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; max-width: 1000px; margin: 24px auto 0; }
 .review { border: 1px solid #eee; padding: 22px; }
 .stars { color: #b97f75; font-size: 18px; }
+
+.size-guide { max-width: 600px; margin: 30px auto; padding: 0 16px; }
+.size-guide summary { cursor: pointer; font-weight: 600; }
+.size-guide table { width: 100%; margin-top: 14px; border-collapse: collapse; text-align: center; }
+.size-guide th, .size-guide td { border: 1px solid #ddd; padding: 10px; }
