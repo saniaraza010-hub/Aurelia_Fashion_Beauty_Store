@@ -140,11 +140,18 @@ function openQuickView(id) {
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         <div class="product-price" style="font-size:16px;margin-bottom:22px">${money(p.price)}</div>
+        ${[p.sizes, p.colors].filter(Boolean).map(list =>
+        `<select class="qv-option">${list.map(v => `<option>${v}</option>`).join("")}</select>`
+        ).join("")}
         <button class="btn btn-dark" id="qvAdd">ADD TO BAG +</button>
       </div>
     </div>`;
   m.classList.add("show");
-  document.getElementById("qvAdd").onclick = () => { addToCart(p.id); m.classList.remove("show"); };
+   document.getElementById("qvAdd").onclick = () => {
+    const opt = [...m.querySelectorAll(".qv-option")].map(s => s.value).join(", ");
+    m.classList.remove("show");
+    addToCart(p.id, opt);
+  };
 }
 /* =========================================
    4. PRODUCT CARDS BANANA
