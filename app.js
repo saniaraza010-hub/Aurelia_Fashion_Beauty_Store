@@ -294,21 +294,24 @@ const shipMsg = left > 0
 
   el.innerHTML = rows + summary;
 
-  // Buttons ke clicks
+   // Buttons ke clicks
   el.querySelectorAll("[data-plus]").forEach(b => b.onclick = () => changeQty(+b.dataset.plus, 1));
   el.querySelectorAll("[data-minus]").forEach(b => b.onclick = () => changeQty(+b.dataset.minus, -1));
   el.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
     saveCart(getCart().filter(x => x.id !== +b.dataset.remove));
-     
-    document.getElementById("checkoutBtn").onclick = () => {
-  const lines = cart.map(r => {
-    const p = products.find(x => x.id === r.id);
-    return p ? `• ${p.name} x${r.qty} = ${money(p.price * r.qty)}` : "";
-  }).join("\n");
+    renderCart();
+  });
 
-  const msg = `Hi Aurelia, I want to order:\n${lines}\n\nTotal: ${money(total)}\n\nName:\nAddress:\nCity:`;
-  window.open("https://wa.me/923341851097?text=" + encodeURIComponent(msg), "_blank");
-};
+  document.getElementById("checkoutBtn").onclick = () => {
+    const lines = cart.map(r => {
+      const p = products.find(x => x.id === r.id);
+      return p ? `• ${p.name} x${r.qty} = ${money(p.price * r.qty)}` : "";
+    }).join("\n");
+
+    const msg = `Hi Aurelia, I want to order:\n${lines}\n\nTotal: ${money(total)}\n\nName:\nAddress:\nCity:`;
+    window.open("https://wa.me/923341851097?text=" + encodeURIComponent(msg), "_blank");
+  };
+}
 
 // Quantity + ya − karna (0 ho jaye to item hat jata hai)
 function changeQty(id, change) {
@@ -318,7 +321,6 @@ function changeQty(id, change) {
   saveCart(cart.filter(x => x.qty > 0));
   renderCart();
 }
-
 /* =========================================
    7. HEADER: mobile menu & search
    ========================================= */
