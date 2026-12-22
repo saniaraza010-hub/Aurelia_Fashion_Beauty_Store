@@ -991,3 +991,13 @@ h2 em {
   .menu-toggle { display: none !important; }
   header { padding-top: 12px !important; padding-bottom: 14px !important; }
 }
+
+.order-form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.order-form input,
+.order-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ddd;
+  font: inherit;
+}
