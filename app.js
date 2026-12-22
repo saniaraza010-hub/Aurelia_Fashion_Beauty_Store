@@ -5,7 +5,8 @@
 const products = [
   { id: 1, name: "The Sculpted Blazer",  category: "Fashion",     price: 18500, tag: "BESTSELLER",
     image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
-    desc: "A refined silhouette for every occasion." },
+    desc: "A refined silhouette for every occasion." },// id 1 (Blazer) aur id 7 (Dress)
+    sizes: ["S", "M", "L", "XL"],
   { id: 2, name: "Everyday Luxe Tote",   category: "Accessories", price: 12500, tag: "NEW",
     image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
     desc: "Your everyday essential, beautifully made." },
@@ -21,6 +22,8 @@ const products = [
   { id: 6, name: "Velvet Matte Lip",     category: "Beauty",      price: 4200,  tag: "NEW",
     image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85",
     desc: "A rich, comfortable statement colour." },
+   // id 6 (Lip)
+   colors: ["Rose", "Nude", "Berry"],
   { id: 7, name: "The Weekend Dress",    category: "Fashion",     price: 16900, tag: "",
     image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
     desc: "An effortless piece for slow days." },
@@ -92,12 +95,17 @@ function showToast(text) {
 /* =========================================
    3. ADD TO BAG
    ========================================= */
-function addToCart(id) {
+function addToCart(id, opt) {
+  if (opt === undefined) {
+    const p = products.find(x => x.id === id);
+    if (p.sizes || p.colors) return openQuickView(id); // pehle option chunein
+    opt = "";
+  }
   const cart = getCart();
-  const item = cart.find(x => x.id === id);
+  const item = cart.find(x => x.id === id && (x.opt || "") === opt);
 
-  if (item) item.qty++;           // pehle se hai to quantity +1
-  else cart.push({ id, qty: 1 }); // nahi hai to naya add
+  if (item) item.qty++;
+  else cart.push({ id, qty: 1, opt });
   showToast("Added to your bag ✓");
   saveCart(cart);
 
