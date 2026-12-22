@@ -302,17 +302,29 @@ const shipMsg = left > 0
     renderCart();
   });
 
-  document.getElementById("checkoutBtn").onclick = () => {
-    const lines = cart.map(r => {
-      const p = products.find(x => x.id === r.id);
-      return p ? `• ${p.name} x${r.qty} = ${money(p.price * r.qty)}` : "";
-    }).join("\n");
+  document.getElementById("checkoutBtn").onclick = e => {
+    e.target.style.display = "none";
+    e.target.insertAdjacentHTML("afterend", `
+      <form id="orderForm" class="order-form">
+        <input name="customer" placeholder="Full Name" required>
+        <input name="phone" type="tel" placeholder="Phone (03XXXXXXXXX)" pattern="03[0-9]{9}" required>
+        <textarea name="address" placeholder="Address" rows="3" required></textarea>
+        <input name="city" placeholder="City" required>
+        <button class="btn btn-dark" type="submit">ORDER ON WHATSAPP ↗</button>
+      </form>`);
 
-    const msg = `Hi Aurelia, I want to order:\n${lines}\n\nTotal: ${money(total)}\n\nName:\nAddress:\nCity:`;
-    window.open("https://wa.me/923341851097?text=" + encodeURIComponent(msg), "_blank");
+    document.getElementById("orderForm").onsubmit = ev => {
+      ev.preventDefault();
+      const d = new FormData(ev.target);
+      const lines = cart.map(r => {
+        const p = products.find(x => x.id === r.id);
+        return p ? `• ${p.name} x${r.qty} = ${money(p.price * r.qty)}` : "";
+      }).join("\n");
+
+      const msg = `Hi Aurelia, I want to order:\n${lines}\n\nTotal: ${money(total)}\n\nName: ${d.get("customer")}\nPhone: ${d.get("phone")}\nAddress: ${d.get("address")}\nCity: ${d.get("city")}`;
+      window.open("https://wa.me/923341851097?text=" + encodeURIComponent(msg), "_blank");
+    };
   };
-}
-
 // Quantity + ya − karna (0 ho jaye to item hat jata hai)
 function changeQty(id, change) {
   const cart = getCart();
