@@ -163,6 +163,7 @@ function initShop() {
 
   // URL se values lena: shop.html?category=Beauty  ya  shop.html?q=lip
   const params = new URLSearchParams(location.search);
+  const onlyWish = params.get("wishlist") === "1";
   if (params.get("category")) category.value = params.get("category");
   if (params.get("q")) search.value = params.get("q");
 
@@ -170,6 +171,7 @@ function initShop() {
     const text = search.value.toLowerCase();
 
     const list = products.filter(p =>
+      (!onlyWish || getWish().includes(p.id)) &&
       (category.value === "All" || p.category === category.value) &&
       `${p.name} ${p.category} ${p.desc}`.toLowerCase().includes(text)
     );
