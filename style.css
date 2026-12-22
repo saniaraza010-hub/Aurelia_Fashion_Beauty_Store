@@ -1006,3 +1006,8 @@ h2 em {
 
 .product-price s { opacity: 0.5; margin-right: 6px; }
 .quick-add:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.reviews:not(:empty) { padding: 50px 20px; text-align: center; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; max-width: 1000px; margin: 24px auto 0; }
+.review { border: 1px solid #eee; padding: 22px; }
+.stars { color: #b97f75; font-size: 18px; }
