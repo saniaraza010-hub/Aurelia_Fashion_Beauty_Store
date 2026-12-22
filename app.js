@@ -163,6 +163,11 @@ function renderProducts(targetId, list) {
   if (!el) return;   // agar yeh element is page par nahi to kuch na karo
 
   el.innerHTML = list.length
+  el.querySelectorAll(".product-card").forEach((c, i) => {
+    [c.querySelector("img"), c.querySelector("h3")].forEach(x =>
+      x.addEventListener("click", () => openQuickView(list[i].id))
+    );
+  });
     ? list.map(card).join("")
     : '<p class="muted">No pieces found. Try another search.</p>';
 
