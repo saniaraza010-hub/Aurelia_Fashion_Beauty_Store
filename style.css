@@ -1003,3 +1003,6 @@ h2 em {
 }
 
 .qv-option { display: block; width: 100%; padding: 10px; margin-bottom: 12px; font: inherit; }
+
+.product-price s { opacity: 0.5; margin-right: 6px; }
+.quick-add:disabled { opacity: 0.6; cursor: not-allowed; }
