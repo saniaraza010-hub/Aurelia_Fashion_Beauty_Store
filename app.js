@@ -54,17 +54,20 @@ function getCart() {
 // Cart save karna aur header ka count update karna
 function saveCart(cart) {
   localStorage.setItem("aureliaCart", JSON.stringify(cart));
+  updateCount();
+}
+
+// Wishlist
 function getWish() {
   try { return JSON.parse(localStorage.getItem("aureliaWish") || "[]"); }
   catch (e) { return []; }
 }
+
 function toggleWish(id) {
   const w = getWish();
   const i = w.indexOf(id);
   if (i > -1) w.splice(i, 1); else w.push(id);
   localStorage.setItem("aureliaWish", JSON.stringify(w));
-}
-  updateCount();
 }
 
 // Header mein "Bag 3" wala number
@@ -158,22 +161,25 @@ function card(p) {
 }
 
 // Products ki list ko kisi element (id) mein dikhana
+// Products ki list ko kisi element (id) mein dikhana
 function renderProducts(targetId, list) {
   const el = document.getElementById(targetId);
-  if (!el) return;   // agar yeh element is page par nahi to kuch na karo
+  if (!el) return;
 
   el.innerHTML = list.length
+    ? list.map(card).join("")
+    : '<p class="muted">No pieces found. Try another search.</p>';
+
   el.querySelectorAll(".product-card").forEach((c, i) => {
     [c.querySelector("img"), c.querySelector("h3")].forEach(x =>
       x.addEventListener("click", () => openQuickView(list[i].id))
     );
   });
-    ? list.map(card).join("")
-    : '<p class="muted">No pieces found. Try another search.</p>';
 
   el.querySelectorAll("[data-add]").forEach(btn =>
     btn.addEventListener("click", () => addToCart(Number(btn.dataset.add)))
   );
+
   el.querySelectorAll("[data-wish]").forEach(b =>
     b.addEventListener("click", () => {
       const id = Number(b.dataset.wish);
@@ -184,7 +190,6 @@ function renderProducts(targetId, list) {
     })
   );
 }
-
 /* =========================================
    5. SHOP PAGE: filter, sort, search
    ========================================= */
