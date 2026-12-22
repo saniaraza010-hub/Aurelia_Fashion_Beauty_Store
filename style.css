@@ -913,3 +913,16 @@ h2 em {
 <!--fade in-->
 .fade { opacity: 0; transform: translateY(24px); transition: .8s; }
 .fade.in { opacity: 1; transform: none; }
+
+.contact-box { max-width: 600px; margin: 60px auto; padding: 0 20px; }
+.contact-box h2 { margin-bottom: 24px; text-align: center; }
+.contact-box form { display: flex; flex-direction: column; gap: 14px; }
+.contact-box input,
+.contact-box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ddd;
+  font: inherit;
+}
+.contact-box button { align-self: flex-start; cursor: pointer; }
