@@ -362,3 +362,14 @@ renderProducts("featuredProducts", products.slice(0, 4));  // homepage ke 4 prod
 initShop();
 renderCart();
 updateCount();
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".section, .feature-banner, .trust, .values, .story-layout").forEach(el => {
+  el.classList.add("fade");
+  io.observe(el);
+});
