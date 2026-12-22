@@ -96,6 +96,7 @@ function showToast(text) {
    3. ADD TO BAG
    ========================================= */
 function addToCart(id, opt) {
+  if (products.find(x => x.id === id)?.soldOut) return showToast("Sorry, this item is sold out");
   if (opt === undefined) {
     const p = products.find(x => x.id === id);
     if (p.sizes || p.colors) return openQuickView(id); // pehle option chunein
@@ -164,8 +165,10 @@ function card(p) {
       <div class="product-image">
    <button class="wish-btn ${getWish().includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="Save to wishlist">${getWish().includes(p.id) ? "♥" : "♡"}</button>
         <img src="${p.image}" alt="${p.name}" loading="lazy">
-        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-        <button class="quick-add" data-add="${p.id}">ADD TO BAG +</button>
+          ${p.soldOut ? `<span class="product-tag">SOLD OUT</span>`
+          : p.oldPrice ? `<span class="product-tag">SALE</span>`
+          : p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+         <div class="product-price">${p.oldPrice ? `<s>${money(p.oldPrice)}</s> ` : ""}${money(p.price)}</div>
       </div>
       <div class="product-info">
         <h3>${p.name}</h3>
