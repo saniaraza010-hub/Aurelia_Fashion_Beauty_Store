@@ -275,6 +275,11 @@ document.getElementById("newsletterForm")?.addEventListener("submit", e => {
   e.target.reset();
 });
 
+const toTop = document.getElementById("toTop");
+if (toTop) {
+  window.addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 600));
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+}
 /*====== document.getElementById("contactForm")?.addEventListener("submit", e => {
   e.preventDefault();
   document.getElementById("contactMsg").textContent =
