@@ -63,6 +63,19 @@ function updateCount() {
   document.querySelectorAll(".cart-count").forEach(el => el.textContent = total);
 }
 
+function showToast(text) {
+  let t = document.getElementById("toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "toast";
+    t.className = "toast";
+    document.body.appendChild(t);
+  }
+  t.textContent = text;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
 /* =========================================
    3. ADD TO BAG
    ========================================= */
@@ -72,7 +85,7 @@ function addToCart(id) {
 
   if (item) item.qty++;           // pehle se hai to quantity +1
   else cart.push({ id, qty: 1 }); // nahi hai to naya add
-
+  showToast("Added to your bag ✓");
   saveCart(cart);
 
   // Button par thori der "ADDED ✓" dikhana
