@@ -107,6 +107,34 @@ function addToCart(id) {
   }
 }
 
+function openQuickView(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  let m = document.getElementById("qv");
+  if (!m) {
+    m = document.createElement("div");
+    m.id = "qv";
+    m.className = "qv";
+    document.body.appendChild(m);
+    m.addEventListener("click", e => {
+      if (e.target === m || e.target.classList.contains("qv-close")) m.classList.remove("show");
+    });
+  }
+  m.innerHTML = `
+    <div class="qv-box">
+      <button class="qv-close" aria-label="Close">×</button>
+      <img src="${p.image}" alt="${p.name}">
+      <div class="qv-info">
+        <p class="eyebrow">${p.category.toUpperCase()}</p>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="product-price" style="font-size:16px;margin-bottom:22px">${money(p.price)}</div>
+        <button class="btn btn-dark" id="qvAdd">ADD TO BAG +</button>
+      </div>
+    </div>`;
+  m.classList.add("show");
+  document.getElementById("qvAdd").onclick = () => { addToCart(p.id); m.classList.remove("show"); };
+}
 /* =========================================
    4. PRODUCT CARDS BANANA
    ========================================= */
