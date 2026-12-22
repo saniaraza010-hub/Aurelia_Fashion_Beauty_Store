@@ -141,6 +141,15 @@ function renderProducts(targetId, list) {
   el.querySelectorAll("[data-add]").forEach(btn =>
     btn.addEventListener("click", () => addToCart(Number(btn.dataset.add)))
   );
+  el.querySelectorAll("[data-wish]").forEach(b =>
+    b.addEventListener("click", () => {
+      const id = Number(b.dataset.wish);
+      toggleWish(id);
+      const on = getWish().includes(id);
+      b.classList.toggle("active", on);
+      b.textContent = on ? "♥" : "♡";
+    })
+  );
 }
 
 /* =========================================
