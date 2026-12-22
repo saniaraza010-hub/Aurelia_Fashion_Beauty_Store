@@ -54,6 +54,16 @@ function getCart() {
 // Cart save karna aur header ka count update karna
 function saveCart(cart) {
   localStorage.setItem("aureliaCart", JSON.stringify(cart));
+function getWish() {
+  try { return JSON.parse(localStorage.getItem("aureliaWish") || "[]"); }
+  catch (e) { return []; }
+}
+function toggleWish(id) {
+  const w = getWish();
+  const i = w.indexOf(id);
+  if (i > -1) w.splice(i, 1); else w.push(id);
+  localStorage.setItem("aureliaWish", JSON.stringify(w));
+}
   updateCount();
 }
 
