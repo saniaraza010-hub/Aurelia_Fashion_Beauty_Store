@@ -407,3 +407,6 @@ document.querySelectorAll(".section, .feature-banner, .trust, .values, .story-la
   el.classList.add("fade");
   io.observe(el);
 });
+
+oldPrice: 21000,   // sale: price se zyada honi chahiye
+soldOut: true,     // stock khatam
