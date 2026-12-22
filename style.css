@@ -867,3 +867,11 @@ h2 em {
 @media (hover: none) {
   .quick-add { opacity: 1; }
 }
+
+#toTop {
+  position: fixed; left: 18px; bottom: 18px; z-index: 998;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: var(--ink); color: #fff; font-size: 18px; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: .3s;
+}
+#toTop.show { opacity: 1; pointer-events: auto; }
