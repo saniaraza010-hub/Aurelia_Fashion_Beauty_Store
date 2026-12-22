@@ -875,3 +875,12 @@ h2 em {
   opacity: 0; pointer-events: none; transition: .3s;
 }
 #toTop.show { opacity: 1; pointer-events: auto; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 90px; z-index: 1001;
+  transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; padding: 14px 26px;
+  font-size: 12px; letter-spacing: 1px;
+  opacity: 0; pointer-events: none; transition: .3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
