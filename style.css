@@ -909,3 +909,7 @@ h2 em {
   .qv-box { grid-template-columns: 1fr; }
   .qv-box img { height: 260px; min-height: 0; }
 }
+
+<!--fade in-->
+.fade { opacity: 0; transform: translateY(24px); transition: .8s; }
+.fade.in { opacity: 1; transform: none; }
