@@ -969,3 +969,19 @@ h2 em {
     cursor: pointer;
   }
 }
+
+@media (max-width: 768px) {
+  header, header * { box-sizing: border-box; }
+  header, header > div { flex-wrap: wrap !important; height: auto !important; }
+  header nav, .nav {
+    display: flex !important;
+    position: static !important;
+    order: 5;
+    width: 100% !important;
+    justify-content: space-between;
+    gap: 8px !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+  }
+  header nav a, .nav a { font-size: 13px; white-space: nowrap; }
+}
