@@ -985,3 +985,9 @@ h2 em {
   }
   header nav a, .nav a { font-size: 13px; white-space: nowrap; }
 }
+
+/* Hamburger hatana + header spacing */
+@media (max-width: 768px) {
+  .menu-toggle { display: none !important; }
+  header { padding-top: 12px !important; padding-bottom: 14px !important; }
+}
