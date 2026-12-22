@@ -385,6 +385,29 @@ if (toTop) {
   window.addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 600));
   toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 }
+
+  // Sirf asli customers ke reviews yahan likhein
+const reviews = [
+  // { name: "Customer ka naam", stars: 5, text: "Un ka review" },
+];
+
+function renderReviews() {
+  const el = document.getElementById("reviews");
+  if (!el || !reviews.length) return;   // review na ho to kuch na dikhe
+
+  el.innerHTML = `
+    <h2>What our customers say</h2>
+    <div class="review-grid">
+      ${reviews.map(r => `
+        <div class="review">
+          <div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+          <p>${r.text}</p>
+          <strong>${r.name}</strong>
+        </div>`).join("")}
+    </div>`;
+}
+
+renderReviews(); 
 /*====== document.getElementById("contactForm")?.addEventListener("submit", e => {
   e.preventDefault();
   document.getElementById("contactMsg").textContent =
