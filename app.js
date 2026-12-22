@@ -116,6 +116,7 @@ function card(p) {
   return `
     <article class="product-card">
       <div class="product-image">
+   <button class="wish-btn ${getWish().includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="Save to wishlist">${getWish().includes(p.id) ? "♥" : "♡"}</button>
         <img src="${p.image}" alt="${p.name}" loading="lazy">
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
         <button class="quick-add" data-add="${p.id}">ADD TO BAG +</button>
