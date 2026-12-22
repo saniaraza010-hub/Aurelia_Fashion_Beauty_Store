@@ -68,8 +68,8 @@
         <p class="muted">Monday – Saturday · 10:00 AM – 6:00 PM (PKT)</p>
       </div>
 
-      <!-- Contact form (right side, app.js handle karta hai) -->
- <form class="contact-form" id="contactForm" action="https://formspree.io/f/xljnodoa" method="POST">
+      <!-- Contact form (right side, app.js handle karta hai)
+ <form class="contact-form" id="contactForm" action="https://formspree.io/f/xljnodoa" method="POST"> -->
 
     </section>
   </main>
@@ -99,6 +99,18 @@
     <p>Message us on WhatsApp within 7 days of delivery and we will guide you.</p>
   </details>
 </section>
+
+<section class="contact-box">
+  <h2>Send us a message</h2>
+  <form id="contactForm" action="https://formspree.io/f/APNI_ID" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <input type="text" name="subject" placeholder="Subject">
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn btn-dark">SEND MESSAGE</button>
+  </form>
+</section>
+  
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="footer-brand">
