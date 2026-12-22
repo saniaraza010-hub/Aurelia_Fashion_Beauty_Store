@@ -1001,3 +1001,5 @@ h2 em {
   border: 1px solid #ddd;
   font: inherit;
 }
+
+.qv-option { display: block; width: 100%; padding: 10px; margin-bottom: 12px; font: inherit; }
