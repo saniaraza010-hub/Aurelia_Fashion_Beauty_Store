@@ -1016,3 +1016,9 @@ h2 em {
 .size-guide summary { cursor: pointer; font-weight: 600; }
 .size-guide table { width: 100%; margin-top: 14px; border-collapse: collapse; text-align: center; }
 .size-guide th, .size-guide td { border: 1px solid #ddd; padding: 10px; }
+
+.faq { max-width: 700px; margin: 50px auto; padding: 0 20px; }
+.faq h2 { text-align: center; margin-bottom: 24px; }
+.faq details { border-bottom: 1px solid #ddd; padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 10px 0 0; }
