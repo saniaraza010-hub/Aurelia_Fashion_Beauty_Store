@@ -1310,23 +1310,23 @@ h2 em {
 .au-logo{width:44px;height:44px;color:#b77f75;flex-shrink:0;vertical-align:middle;margin-right:10px}
 .au-footer .au-logo{display:block;color:#d9b782;margin:0 0 16px}
 
-@media(max-width:800px){
-  header, header > div{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;align-items:center !important;height:auto !important;gap:8px 12px;padding:10px 12px !important}
-  header .au-logo{margin:0 !important}
-  header nav{order:10;display:flex !important;flex-direction:row !important;flex-wrap:wrap;justify-content:center !important;gap:8px 16px !important;width:100% !important;flex-basis:100%;margin:0 !important;padding:8px 0 0 !important;position:static !important}
-  header nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:0;padding:0;list-style:none}
-  header nav a{font-size:11px !important;letter-spacing:1px !important;margin:0 !important;padding:4px 0 !important}
-}
-@media(max-width:800px){
-  header, header > div{row-gap:2px !important;padding-top:8px !important;padding-bottom:8px !important;min-height:0 !important}
-  header > *, header > div > *{margin-top:0 !important;margin-bottom:0 !important;height:auto !important;min-height:0 !important}
-  header nav{padding-top:4px !important}
-  header nav a{line-height:24px !important}
+@media (max-width:800px){
+  header.site-header{display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;row-gap:10px;min-height:0;padding:10px 14px !important}
 
-  .au-hero-text{padding:32px 24px !important}
-  .au-hero h1{margin-bottom:14px}
-  .au-hero p{margin-bottom:20px}
-  .au-btn{padding:12px 22px;font-size:14px}
-  .au-hero-img{height:420px !important}
+  header.site-header > .au-logo{grid-column:1;grid-row:1;width:38px !important;height:38px !important;margin:0 !important}
+  header.site-header > .logo{grid-column:2;grid-row:1;font-size:20px;letter-spacing:3px;line-height:1.1}
+  header.site-header .logo small{font-size:7px;letter-spacing:1px;margin-top:4px;white-space:nowrap}
+
+  header.site-header > .header-actions{grid-column:3;grid-row:1;display:flex;gap:8px;margin:0;padding:0}
+  header.site-header .icon-btn{padding:0;font-size:24px}
+  header.site-header .bag-link{white-space:nowrap}
+
+  header.site-header > .nav{grid-column:1 / -1;grid-row:2;display:flex !important;flex-direction:row;justify-content:space-between !important;width:100% !important;margin:0 !important;padding:0 !important}
+  header.site-header .nav a{font-size:11px;letter-spacing:1px;padding:4px 0}
+
+  header.site-header > .menu-toggle{display:none !important}
+
   .au-hero{height:auto !important}
+  .au-hero-text{padding:32px 24px}
+  .au-hero-img{height:420px !important}
 }
