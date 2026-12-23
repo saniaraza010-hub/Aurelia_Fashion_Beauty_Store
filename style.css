@@ -1309,3 +1309,12 @@ h2 em {
 
 .au-logo{width:44px;height:44px;color:#b77f75;flex-shrink:0;vertical-align:middle;margin-right:10px}
 .au-footer .au-logo{display:block;color:#d9b782;margin:0 0 16px}
+
+.au-burger{display:none}
+
+@media(max-width:800px){
+  .au-bar{display:flex !important;flex-wrap:wrap;align-items:center;position:relative}
+  .au-burger{display:block;position:absolute;top:16px;right:16px;background:none;border:0;font-size:28px;color:#2f2320;cursor:pointer}
+  .au-bar nav{display:none !important;order:10;width:100%;flex-basis:100%}
+  .au-bar nav.au-open{display:flex !important;flex-direction:column;align-items:flex-start;gap:20px;padding:20px 0}
+}
