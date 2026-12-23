@@ -1306,3 +1306,6 @@ h2 em {
   .au-hero{height:auto;grid-template-rows:auto}
   .au-hero-img{height:380px}
 }
+
+.au-logo{width:44px;height:44px;color:#b77f75;flex-shrink:0;vertical-align:middle;margin-right:10px}
+.au-footer .au-logo{display:block;color:#d9b782;margin:0 0 16px}
