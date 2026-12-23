@@ -373,3 +373,25 @@ if (searchToggle && searchPanel) {
         searchPanel.classList.toggle("show");
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('header nav');
+  if (!nav) return;
+
+  const bar = nav.parentElement;
+  bar.classList.add('au-bar');
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'au-burger';
+  btn.textContent = '☰';
+  btn.setAttribute('aria-label', 'Menu');
+  btn.setAttribute('aria-expanded', 'false');
+  bar.insertBefore(btn, nav);
+
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('au-open');
+    btn.textContent = open ? '✕' : '☰';
+    btn.setAttribute('aria-expanded', open);
+  });
+});
