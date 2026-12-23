@@ -1310,3 +1310,10 @@ h2 em {
 .au-logo{width:44px;height:44px;color:#b77f75;flex-shrink:0;vertical-align:middle;margin-right:10px}
 .au-footer .au-logo{display:block;color:#d9b782;margin:0 0 16px}
 
+@media(max-width:800px){
+  header, header > div{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;align-items:center !important;height:auto !important;gap:8px 12px;padding:10px 12px !important}
+  header .au-logo{margin:0 !important}
+  header nav{order:10;display:flex !important;flex-direction:row !important;flex-wrap:wrap;justify-content:center !important;gap:8px 16px !important;width:100% !important;flex-basis:100%;margin:0 !important;padding:8px 0 0 !important;position:static !important}
+  header nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:0;padding:0;list-style:none}
+  header nav a{font-size:11px !important;letter-spacing:1px !important;margin:0 !important;padding:4px 0 !important}
+}
