@@ -1331,3 +1331,8 @@ h2 em {
   .au-hero-img{height:420px !important}
 }
 
+@media (max-width:650px){
+  .section-heading{align-items:flex-end !important;gap:12px}
+  .section-heading h2{margin-bottom:0}
+  .section-heading .text-link{white-space:nowrap;margin-bottom:10px}
+}
