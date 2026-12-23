@@ -352,3 +352,24 @@ document.querySelectorAll(".section, .feature-banner, .trust, .values, .story-la
   el.classList.add("fade");
   io.observe(el);
 });
+
+
+// Mobile menu
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.querySelector(".nav");
+
+if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+        navigation.classList.toggle("active");
+    });
+}
+
+// Search panel
+const searchToggle = document.getElementById("searchToggle");
+const searchPanel = document.querySelector(".search-panel");
+
+if (searchToggle && searchPanel) {
+    searchToggle.addEventListener("click", () => {
+        searchPanel.classList.toggle("show");
+    });
+}
