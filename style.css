@@ -1304,5 +1304,5 @@ h2 em {
 
 @media(max-width:700px){
   .au-hero{height:auto;grid-template-rows:auto}
-  .au-hero-img{height:350px}
+  .au-hero-img{height:380px}
 }
