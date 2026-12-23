@@ -22,39 +22,58 @@
 </head>
 <body>
 
-  <!-- ===== Announcement bar ===== -->
-  <div class="announcement">
-    COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000 <span>✦</span> A LITTLE LUXURY, EVERY DAY
-  </div>
+ 
+<!-- Announcement Bar -->
+<div class="announcement">
+    <p>COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000</p>
+</div>
 
-  <!-- ===== Header ===== -->
-  <header class="site-header">
-    <a class="logo" href="index.html">
-      AURELIA<span>®</span>
-      <small>FASHION · BEAUTY · LIFESTYLE</small>
+<!-- Main Header -->
+<header class="site-header">
+
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+        AURELIA<span>®</span>
+        <small>FASHION · BEAUTY · LIFESTYLE</small>
     </a>
 
-   <!-- <button class="menu-toggle" aria-label="Open menu">☰</button>-->
-
+    <!-- Navigation -->
     <nav class="nav">
-      <a class="active" href="index.html">Home</a>
-      <a href="shop.html">Shop</a>
-      <a href="about.html">Our Story</a>
-      <a href="contact.html">Contact</a>
+        <a href="index.html">HOME</a>
+        <a href="shop.html">SHOP</a>
+        <a href="shop.html?category=Fashion">FASHION</a>
+        <a href="shop.html?category=Beauty">BEAUTY</a>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
     </nav>
 
+    <!-- Header Icons -->
     <div class="header-actions">
-      <button class="icon-btn search-toggle" aria-label="Search">⌕</button>
-      <!--<button class="wish" data-id="1" aria-label="Add to wishlist">♡</button>-->
-      <a class="bag-link" href="cart.html">Bag <span class="cart-count">0</span></a>
-    </div>
-  </header>
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+            ⌕
+        </button>
 
-  <!-- ===== Search panel (search button se khulta hai) ===== -->
-  <div class="search-panel">
-    <input id="siteSearch" placeholder="Search fashion, beauty, accessories…">
+        <a href="cart.html" class="bag-link">
+            BAG <span class="cart-count">0</span>
+        </a>
+    </div>
+
+    <!-- Mobile Menu -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+    </button>
+
+</header>
+
+<!-- Search Panel -->
+<div class="search-panel">
+    <input
+        id="siteSearch"
+        type="text"
+        placeholder="Search fashion, beauty, accessories..."
+    >
     <button id="searchGo">SEARCH</button>
-  </div>
+</div>
 
   <main>
 
