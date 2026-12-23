@@ -1317,3 +1317,16 @@ h2 em {
   header nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:0;padding:0;list-style:none}
   header nav a{font-size:11px !important;letter-spacing:1px !important;margin:0 !important;padding:4px 0 !important}
 }
+@media(max-width:800px){
+  header, header > div{row-gap:2px !important;padding-top:8px !important;padding-bottom:8px !important;min-height:0 !important}
+  header > *, header > div > *{margin-top:0 !important;margin-bottom:0 !important;height:auto !important;min-height:0 !important}
+  header nav{padding-top:4px !important}
+  header nav a{line-height:24px !important}
+
+  .au-hero-text{padding:32px 24px !important}
+  .au-hero h1{margin-bottom:14px}
+  .au-hero p{margin-bottom:20px}
+  .au-btn{padding:12px 22px;font-size:14px}
+  .au-hero-img{height:420px !important}
+  .au-hero{height:auto !important}
+}
