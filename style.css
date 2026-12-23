@@ -39,102 +39,153 @@ button, input, select, textarea { font: inherit; }
 
 .muted { color: var(--muted); }
 
-/* =========================================
-   2. ANNOUNCEMENT BAR & HEADER
-   ========================================= */
+
+/* ANNOUNCEMENT BAR */
+
 .announcement {
-  background: #292620;
-  color: #fff;
-  text-align: center;
-  padding: 10px;
-  font-size: 9px;
-  letter-spacing: 1.5px;
+    background: #30221E;
+    color: #F7F1E8;
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
-.announcement span { color: #d8bca1; margin: 0 14px; }
+
+/* MAIN HEADER */
 
 .site-header {
-  height: 90px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  z-index: 5;
-  background: #fff;
-  top: 0;
+    min-height: 100px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #F7F1E8;
+    border-bottom: 1px solid #D8C3A5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
+
+/* LOGO */
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  letter-spacing: 3px;
-  font-weight: 600;
-  line-height: 1.05;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+    color: #30221E;
+    font-weight: 600;
 }
-.logo span { font: 10px 'DM Sans'; vertical-align: top; }
+
+.logo span {
+    font-size: 10px;
+    vertical-align: top;
+}
+
 .logo small {
-  display: block;
-  font: 7px 'DM Sans';
-  letter-spacing: 2px;
-  margin-top: 6px;
-  color: var(--muted);
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 7px;
+    color: #927B65;
 }
 
-.nav { display: flex; gap: 36px; }
-.nav a { font-size: 11px; letter-spacing: 1px; color: #615b54; }
-.nav a:hover,
-.nav .active { color: var(--rose); }
+/* NAVIGATION */
 
-.header-actions { display: flex; align-items: center; gap: 18px; }
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #30221E;
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 1px;
+    background: #A68A64;
+    left: 0;
+    bottom: -6px;
+    transition: .3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* HEADER ICONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
 
 .icon-btn {
-  background: none;
-  border: 0;
-  font-size: 25px;
-  cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #30221E;
 }
 
-.bag-link { font-size: 11px; letter-spacing: 1px; }
+.bag-link {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #30221E;
+}
 
 .cart-count {
-  display: inline-grid;
-  place-items: center;
-  background: var(--ink);
-  color: white;
-  border-radius: 50%;
-  width: 19px;
-  height: 19px;
-  font-size: 9px;
-  margin-left: 5px;
+    background: #30221E;
+    color: white;
+    border-radius: 50%;
+    padding: 5px 8px;
+    font-size: 9px;
 }
+
+/* MOBILE MENU BUTTON */
 
 .menu-toggle {
-  display: none;          /* sirf mobile par dikhta hai */
-  background: none;
-  border: 0;
-  font-size: 24px;
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
 }
 
-/* Search panel */
+/* SEARCH */
+
 .search-panel {
-  display: none;          /* search button dabane par .show lagta hai */
-  padding: 16px 6%;
-  background: var(--cream);
+    display: none;
+    padding: 18px 6%;
+    background: #F7F1E8;
 }
-.search-panel.show { display: flex; }
+
+.search-panel.show {
+    display: flex;
+}
+
 .search-panel input {
-  flex: 1;
-  padding: 12px;
-  border: 1px solid var(--line);
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #D8C3A5;
+    background: white;
 }
+
 .search-panel button {
-  background: var(--ink);
-  color: white;
-  border: 0;
-  padding: 0 20px;
-  font-size: 10px;
-  letter-spacing: 1px;
+    background: #30221E;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    cursor: pointer;
 }
 
 /* =========================================
@@ -1022,3 +1073,60 @@ h2 em {
 .faq details { border-bottom: 1px solid #ddd; padding: 16px 0; }
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq p { margin: 10px 0 0; }
+
+
+@media (max-width: 900px) {
+
+    .site-header {
+        flex-wrap: wrap;
+        min-height: 80px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .nav a {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 15px 5%;
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .header-actions {
+        margin-left: auto;
+        gap: 12px;
+    }
+
+    .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 0;
+        order: 4;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .nav a {
+        font-size: 12px;
+        padding: 8px 0;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
