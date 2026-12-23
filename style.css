@@ -1130,3 +1130,142 @@ h2 em {
         font-size: 22px;
     }
 }
+/*=================footer=====================*/
+
+/* ===== LUXURY FOOTER ===== */
+
+.luxury-footer {
+    background: #26231f;
+    color: #f7f4ef;
+    padding: 65px 7% 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.footer-brand h2 {
+    font-size: 30px;
+    letter-spacing: 5px;
+    color: #d6b887;
+    margin-bottom: 8px;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-brand span {
+    color: #c5beb4;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links h3,
+.footer-newsletter h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #d6b887;
+    margin-bottom: 22px;
+}
+
+.footer-links a {
+    display: block;
+    color: #c5beb4;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #d6b887;
+    padding-left: 5px;
+}
+
+.footer-newsletter p {
+    color: #c5beb4;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.footer-newsletter form {
+    display: flex;
+    border-bottom: 1px solid #d6b887;
+    padding-bottom: 8px;
+}
+
+.footer-newsletter input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    font-size: 13px;
+}
+
+.footer-newsletter input::placeholder {
+    color: #aaa39a;
+}
+
+.footer-newsletter button {
+    background: transparent;
+    border: none;
+    color: #d6b887;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #514a42;
+    margin-top: 50px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #aaa39a;
+    font-size: 12px;
+}
+
+/* ===== MOBILE FOOTER ===== */
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer-brand,
+    .footer-newsletter {
+        grid-column: span 2;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand,
+    .footer-newsletter {
+        grid-column: span 1;
+    }
+
+    .luxury-footer {
+        padding: 45px 6% 20px;
+    }
+}
