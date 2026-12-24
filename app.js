@@ -126,10 +126,11 @@ const heart = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 function card(p) {
   const wished = getWish().includes(p.id);
   const tag = p.soldOut ? "SOLD OUT" : p.oldPrice ? "SALE" : p.tag;
+  const heart = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14.5 12 20 12 20z"/></svg>';
   return `
     <article class="product-card">
       <div class="product-image">
-        <button class="wish-btn ${wished ? "active" : ""}" data-wish="${p.id}" aria-label="Save to wishlist">${wished ? "♥" : "♡"}</button>
+        <button class="wish-btn ${wished ? "active" : ""}" data-wish="${p.id}" aria-label="Save to wishlist">${heart}</button>
         <img src="${p.image}" alt="${p.name}" loading="lazy">
         ${tag ? `<span class="product-tag">${tag}</span>` : ""}
         <button class="quick-add" data-add="${p.id}" ${p.soldOut ? "disabled" : ""}>${p.soldOut ? "SOLD OUT" : "ADD TO BAG +"}</button>
@@ -141,7 +142,6 @@ function card(p) {
       </div>
     </article>`;
 }
-
 function renderProducts(targetId, list) {
   const el = document.getElementById(targetId);
   if (!el) return;
