@@ -122,6 +122,7 @@ function openQuickView(id) {
 }
 
 /* 4. PRODUCT CARDS */
+const heart = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500C21 14.5 12 20 12 20z"/></svg>';
 function card(p) {
   const wished = getWish().includes(p.id);
   const tag = p.soldOut ? "SOLD OUT" : p.oldPrice ? "SALE" : p.tag;
