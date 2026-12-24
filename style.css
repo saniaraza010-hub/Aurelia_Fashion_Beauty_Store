@@ -943,7 +943,7 @@ h2 em {
 }
 .wish-btn.active { color: #c0392b; }
 
-<!--(Quick view popup)-->
+<!--Quick view popup-->
 .qv { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
   align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
 .qv.show { display: flex; }
