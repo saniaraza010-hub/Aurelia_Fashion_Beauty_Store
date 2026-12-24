@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion — AURELIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+<div class="announcement"><p>COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000</p></div>
+
+<header class="site-header">
+  <svg class="au-logo" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="24" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-size="26" fill="currentColor">A</text>
+  </svg>
+  <a href="index.html" class="logo">AURELIA<span>®</span><small>FASHION · BEAUTY · LIFESTYLE</small></a>
+  <nav class="nav">
+    <a href="index.html">HOME</a>
+    <a href="shop.html">SHOP</a>
+    <a href="fashion.html">FASHION</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+    <a href="cart.html" class="bag-link">BAG <span class="cart-count">0</span></a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu" onclick="this.parentElement.classList.toggle('au-open')">☰</button>
+</header>
+
+<div class="search-panel">
+  <input id="siteSearch" type="text" placeholder="Search fashion, beauty, accessories...">
+  <button id="searchGo">SEARCH</button>
+</div>
+
+<main>
+  <section class="page-hero">
+    <p class="eyebrow">THE WARDROBE EDIT</p>
+    <h1>Fashion, <em>your way.</em></h1>
+    <p>Pieces chosen for everyday elegance and effortless personal style.</p>
+  </section>
+
+  <section class="section">
+    <div class="category-grid">
+      <a class="category-card" href="shop.html?category=Fashion">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Clothing collection">
+        <div class="card-text"><span>01 / CLOTHING</span><h3>Shop all fashion</h3></div>
+      </a>
+      <a class="category-card" href="shop.html?category=Fashion">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="New season outfit">
+        <div class="card-text"><span>02 / NEW SEASON</span><h3>Fresh looks</h3></div>
+      </a>
+      <a class="category-card" href="shop.html?category=Accessories">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery accessories">
+        <div class="card-text"><span>03 / ACCESSORIES</span><h3>Finishing touches</h3></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="values">
+    <div><span>01</span><h3>Choose your size</h3><p>Open a product to see the available sizes.</p></div>
+    <div><span>02</span><h3>Cash on Delivery</h3><p>Pay when your order arrives.</p></div>
+    <div><span>03</span><h3>Easy Returns</h3><p>7-day return policy.</p></div>
+  </section>
+</main>
+
+<footer class="au-footer">
+  <div class="au-cols">
+    <div><h2>AURELIA</h2><p>Discover elegance, beauty and timeless style.</p></div>
+    <nav>
+      <h3>Explore</h3>
+      <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="fashion.html">Fashion</a>
+    </nav>
+    <nav>
+      <h3>Client care</h3>
+      <a href="contact.html">Contact Us</a><a href="about.html">About Us</a>
+    </nav>
+  </div>
+  <p class="au-copy">© 2026 AURELIA. All rights reserved. Designed &amp; developed by Saniya Raza.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
