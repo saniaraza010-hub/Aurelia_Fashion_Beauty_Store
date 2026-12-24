@@ -164,7 +164,6 @@ function renderProducts(targetId, list) {
       toggleWish(id);
       const on = getWish().includes(id);
       b.classList.toggle("active", on);
-      b.textContent = on ? "♥" : "♡";
     })
   );
 }
