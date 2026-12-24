@@ -374,3 +374,5 @@ if (searchToggle && searchPanel) {
     });
 }
 
+// Fashion page
+renderProducts("fashionProducts", products.filter(p => p.category === "Fashion"));
