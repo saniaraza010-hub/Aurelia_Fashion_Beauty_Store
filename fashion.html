@@ -9,12 +9,9 @@
 </head>
 <body>
 
-  <--- Announcment bar ---->
- <div class="announcement">
-    COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000 <span>✦</span> A LITTLE LUXURY, EVERY DAY
-  </div>
-   
-    <----- header ------>
+<div class="announcement"><p>COMPLIMENTARY SHIPPING ON ORDERS OVER PKR 15,000</p></div>
+
+  <-----header------>
 <header class="site-header">
   <svg class="au-logo" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
     <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -35,14 +32,13 @@
   <button class="menu-toggle" id="menuToggle" aria-label="Menu" onclick="this.parentElement.classList.toggle('au-open')">☰</button>
 </header>
 
-      <----- search panel ------>
 <div class="search-panel">
   <input id="siteSearch" type="text" placeholder="Search fashion, beauty, accessories...">
   <button id="searchGo">SEARCH</button>
 </div>
 
-        <----- hero ----->
-<main> 
+<------hero------->
+<main>
   <section class="page-hero">
     <p class="eyebrow">THE WARDROBE EDIT</p>
     <h1>Fashion, <em>your way.</em></h1>
@@ -50,20 +46,11 @@
   </section>
 
   <section class="section">
-    <div class="category-grid">
-      <a class="category-card" href="shop.html?category=Fashion">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Clothing collection">
-        <div class="card-text"><span>01 / CLOTHING</span><h3>Shop all fashion</h3></div>
-      </a>
-      <a class="category-card" href="shop.html?category=Fashion">
-        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="New season outfit">
-        <div class="card-text"><span>02 / NEW SEASON</span><h3>Fresh looks</h3></div>
-      </a>
-      <a class="category-card" href="shop.html?category=Accessories">
-        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery accessories">
-        <div class="card-text"><span>03 / ACCESSORIES</span><h3>Finishing touches</h3></div>
-      </a>
+    <div class="section-heading">
+      <div><h2>Shop <em>fashion.</em></h2></div>
+      <a class="text-link" href="shop.html">SHOP ALL ↗</a>
     </div>
+    <div id="fashionProducts" class="product-grid"></div>
   </section>
 
   <section class="values">
@@ -73,7 +60,7 @@
   </section>
 </main>
 
-          <------- footer ------->
+  <-----footer------>
 <footer class="au-footer">
   <div class="au-cols">
     <div><h2>AURELIA</h2><p>Discover elegance, beauty and timeless style.</p></div>
@@ -89,6 +76,6 @@
   <p class="au-copy">© 2026 AURELIA. All rights reserved. Designed &amp; developed by Saniya Raza.</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
