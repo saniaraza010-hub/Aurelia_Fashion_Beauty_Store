@@ -1347,3 +1347,6 @@ h2 em {
   header.site-header > .nav{display:none !important}
   header.site-header.au-open > .nav{display:flex !important;grid-area:2 / 1 / 3 / -1;flex-direction:column !important;align-items:flex-start;gap:16px !important;position:static !important;box-shadow:none;background:none;padding:12px 0 !important}
 }
+
+.wish-btn svg{display:block;margin:auto}
+.wish-btn.active svg{fill:currentColor}
