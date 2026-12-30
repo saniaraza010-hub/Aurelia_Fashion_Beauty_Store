@@ -376,3 +376,54 @@ if (searchToggle && searchPanel) {
 
 // Fashion page
 renderProducts("fashionProducts", products.filter(p => p.category === "Fashion"));
+
+/* ===== ANIMATIONS ===== */
+(function () {
+  const selector = ".trust > div, .section-heading, .category-card, .feature-banner > *, .product-card, .nl-wrap > *, .au-cols > *";
+
+  const seen = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      const el = e.target;
+      seen.unobserve(el);
+      el.style.animationDelay = i * 0.1 + "s";
+      el.classList.add("ax-in");
+      el.addEventListener("animationend", function done(ev) {
+        if (ev.target !== el) return;
+        el.classList.remove("ax", "ax-in");
+        el.style.animationDelay = "";
+        el.removeEventListener("animationend", done);
+      });
+    });
+  });
+
+  function prepare(root) {
+    root.querySelectorAll(selector).forEach(el => {
+      el.classList.add("ax");
+      seen.observe(el);
+    });
+  }
+  prepare(document);
+
+  // Shop page par filter badalne se naye cards par bhi animation
+  document.querySelectorAll(".product-grid, #shopProducts").forEach(grid =>
+    new MutationObserver(() => prepare(grid)).observe(grid, { childList: true })
+  );
+
+  // Header par shadow
+  const header = document.querySelector(".site-header");
+  if (header) window.addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 20));
+
+  // Bag ka number uchhle
+  document.querySelectorAll(".cart-count").forEach(count =>
+    new MutationObserver(() => {
+      count.classList.remove("bump");
+      void count.offsetWidth;
+      count.classList.add("bump");
+    }).observe(count, { childList: true })
+  );
+
+  // Search icon se search panel khule
+  document.querySelector(".header-actions > svg")?.addEventListener("click", () =>
+    document.querySelector(".search-panel")?.classList.toggle("show")
+  );
+})();
