@@ -943,7 +943,7 @@ h2 em {
 }
 .wish-btn.active { color: #c0392b; }
 
-<!--Quick view popup-->
+/* Quick view popup */
 .qv { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
   align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
 .qv.show { display: flex; }
@@ -961,9 +961,9 @@ h2 em {
   .qv-box img { height: 260px; min-height: 0; }
 }
 
-<!--fade in-->
+/*fade in
 .fade { opacity: 0; transform: translateY(24px); transition: .8s; }
-.fade.in { opacity: 1; transform: none; }
+.fade.in { opacity: 1; transform: none; }*/
 
 .contact-box { max-width: 600px; margin: 60px auto; padding: 0 20px; }
 .contact-box h2 { margin-bottom: 24px; text-align: center; }
@@ -1350,3 +1350,41 @@ h2 em {
 
 .wish-btn svg{display:block;margin:auto}
 .wish-btn.active svg{fill:currentColor}
+
+/* ===== ANIMATIONS ===== */
+@keyframes axUp   { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: none; } }
+@keyframes axZoom { from { opacity: 0; transform: scale(1.12); }      to { opacity: 1; transform: none; } }
+@keyframes axPop  { from { opacity: 0; transform: scale(.9); }        to { opacity: 1; transform: none; } }
+@keyframes axBump { 50% { transform: scale(1.6); } }
+
+/* Hero */
+.au-hero-text > * { animation: axUp .9s ease both; }
+.au-hero-text > p { animation-delay: .2s; }
+.au-hero-text > a { animation-delay: .4s; }
+.au-hero-img      { animation: axZoom 1.4s ease both; }
+
+/* Scroll par aana */
+.ax    { opacity: 0; }
+.ax-in { animation: axUp .7s ease both; }
+
+/* Hover */
+.au-btn, .btn { transition: transform .3s, box-shadow .3s; }
+.au-btn:hover, .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.18); }
+.product-image { overflow: hidden; }
+.product-image img { transition: transform .6s ease; }
+.product-card:hover .product-image img { transform: scale(1.07); }
+.trust > div { transition: transform .3s; }
+.trust > div:hover { transform: translateY(-5px); }
+
+/* Header, bag, popup, search */
+.site-header { transition: box-shadow .3s; }
+.site-header.scrolled { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.cart-count.bump { display: inline-block; animation: axBump .4s ease; }
+.qv.show .qv-box { animation: axPop .35s ease both; }
+.search-panel.show { animation: axUp .3s ease both; }
+.header-actions > svg { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ax { opacity: 1; }
+}
